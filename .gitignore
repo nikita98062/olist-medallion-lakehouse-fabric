@@ -1,0 +1,10 @@
+.venv/
+Data/
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+filestructure.txt
+*.pbix

@@ -1,0 +1,72 @@
+{
+    "name": "olist_pipeline",
+    "objectId": "ec790aa7-5021-4155-8b69-11de63aec4e5",
+    "properties": {
+        "activities": [
+            {
+                "name": "Bronze",
+                "type": "TridentNotebook",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "25947303-a678-462c-8fb8-c5339e31640e",
+                    "workspaceId": "f0e085e2-8a54-441c-acce-203cc6d4f74b"
+                }
+            },
+            {
+                "name": "Silver",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Bronze",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "9e621de9-df2b-47bb-9020-3e12f1ceca58",
+                    "workspaceId": "f0e085e2-8a54-441c-acce-203cc6d4f74b"
+                }
+            },
+            {
+                "name": "gold",
+                "type": "TridentNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "Silver",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "notebookId": "67ddf52c-2825-4696-a0f5-0a87c1fe63eb",
+                    "workspaceId": "f0e085e2-8a54-441c-acce-203cc6d4f74b"
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "7d1c30d0-6af1-43c0-97e3-0d5655e6e368",
+        "lastPublishTime": "2026-12-13T09:18:18Z"
+    }
+}
