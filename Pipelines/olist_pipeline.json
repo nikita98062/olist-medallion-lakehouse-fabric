@@ -1,6 +1,6 @@
 {
-    "name": "olist_pipeline",
-    "objectId": "ec790aa7-5021-4155-8b69-11de63aec4e5",
+    "name": "pl_olist_medallion",
+    "objectId": "0eae34bd-91bb-47b2-a463-a108602e281a",
     "properties": {
         "activities": [
             {
@@ -26,7 +26,7 @@
                     {
                         "activity": "Bronze",
                         "dependencyConditions": [
-                            "Completed"
+                            "Succeeded"
                         ]
                     }
                 ],
@@ -49,7 +49,7 @@
                     {
                         "activity": "Silver",
                         "dependencyConditions": [
-                            "Completed"
+                            "Succeeded"
                         ]
                     }
                 ],
@@ -67,6 +67,6 @@
             }
         ],
         "lastModifiedByObjectId": "7d1c30d0-6af1-43c0-97e3-0d5655e6e368",
-        "lastPublishTime": "2026-12-13T09:18:18Z"
+        "lastPublishTime": "2026-12-11T18:18:02Z"
     }
 }
